@@ -1,7 +1,7 @@
 """
 Copyright start
 MIT License
-Copyright (c) 2025 Fortinet Inc
+Copyright (c) 2026 Fortinet Inc
 Copyright end
 """
 
@@ -17,7 +17,7 @@ class CybleVision(Connector):
         try:
             logger.debug('execute [{}]'.format(operation))
             operation = operations.get(operation)
-            return operation(config, params, **kwargs)
+            return operation(config, params)
         except Exception as err:
             logger.exception(err)
             raise ConnectorError(err)

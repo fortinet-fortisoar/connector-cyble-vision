@@ -1,7 +1,7 @@
 """
 Copyright start
 MIT License
-Copyright (c) 2025 Fortinet Inc
+Copyright (c) 2026 Fortinet Inc
 Copyright end
 """
 
@@ -47,35 +47,45 @@ class CybleVision(object):
             url = self.base_url + endpoint
             response = requests.request(method, url, json=data, headers=headers, verify=self.verify_ssl, params=params)
             if response.status_code == 200 or response.status_code == 206:
-                try:
-                    response_data = response.json()
-                    if isinstance(response_data, str):
-                        response_data = json.loads(response_data)
-                    if 'data' in response_data:
-                        if isinstance(response_data['data'], str):
-                            response_data['data'] = json.loads(response_data['data'])
-                        elif isinstance(response_data['data'], list):
-                            for i in range(len(response_data['data'])):
-                                if isinstance(response_data['data'][i], str):
-                                    response_data['data'][i] = json.loads(response_data['data'][i])
+                content_type = response.headers.get("Content-Type", "").lower()
+                if "application/json" in content_type:
+                    try:
+                        response_data = response.json()
+                        if isinstance(response_data, str):
+                            response_data = json.loads(response_data)
 
-                    return response_data  # Return the parsed response
-                except json.JSONDecodeError as e:
-                    print(f"Error decoding JSON: {e}")
-                    return None
-            if self.error_msg[response.status_code]:
-                logger.error('{}'.format(response.content))
-                raise ConnectorError('{}'.format(self.error_msg[response.status_code]))
+                        if isinstance(response_data, dict) and 'data' in response_data:
+                            if isinstance(response_data['data'], str):
+                                response_data['data'] = json.loads(response_data['data'])
+
+                            elif isinstance(response_data['data'], list):
+                                for i, item in enumerate(response_data['data']):
+                                    if isinstance(item, str):
+                                        response_data['data'][i] = json.loads(item)
+                        return response_data
+                    except json.JSONDecodeError as e:
+                        logger.exception("Failed to decode JSON response: {}".format(e))
+                        raise ConnectorError("Invalid JSON response received from server.")
+                # Handle binary/file responses (PDF, ZIP, etc.)
+                logger.debug("Received non-JSON response. Content-Type: {}".format(content_type))
+                return response.content
+            error_msg = self.error_msg.get(response.status_code)
+            if error_msg:
+                logger.error(response.text)
+                raise ConnectorError(error_msg)
             response.raise_for_status()
         except requests.exceptions.SSLError as e:
-            logger.exception('{}'.format(e))
-            raise ConnectorError('{}'.format(self.error_msg['ssl_error']))
+            logger.exception(e)
+            raise ConnectorError(self.error_msg['ssl_error'])
         except requests.exceptions.ConnectionError as e:
-            logger.exception('{}'.format(e))
-            raise ConnectorError('{}'.format(self.error_msg['time_out']))
+            logger.exception(e)
+            raise ConnectorError(self.error_msg['time_out'])
+        except requests.exceptions.RequestException as e:
+            logger.exception(e)
+            raise ConnectorError(str(e))
         except Exception as e:
-            logger.exception('{}'.format(e))
-            raise ConnectorError('{}'.format(e))
+            logger.exception(e)
+            raise ConnectorError(str(e))
 
     def build_payload(self, params):
         result = {k: v for k, v in params.items() if v is not None and v != ''}
@@ -97,6 +107,8 @@ def handle_datetime(date_ts):
 def fetch_indicators(config, params):
     obj = CybleVision(config)
     params = obj.build_payload(params)
+    ioc_type = params.pop('type')
+    params['iocType'] = ioc_type if ioc_type else ""
     if params.get('sortBy'):
         params['sortBy'] = SORT_BY.get('sortBy')
     if params.get('order'):
@@ -131,6 +143,7 @@ def add_comment_to_alert(config, params):
 
 def list_advisories(config, params):
     obj = CybleVision(config)
+    date_from, date_to = "", ""
     if params.get('order'):
         params['order'] = SORT_ORDER.get('order')
     if params.get('from'):
@@ -140,8 +153,6 @@ def list_advisories(config, params):
     if date_from and date_to:
         params.update({"dateRange": f"{date_from},{date_to}"})
     params = obj.build_payload(params)
-    del params['to']
-    del params['from']
     response = obj.make_request(endpoint="/engine/api/v1/y/advisory", params=params)
     return response
 

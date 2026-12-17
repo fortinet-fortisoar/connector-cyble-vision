@@ -1,14 +1,5 @@
-#### Following enhancements have been made to the Cyble Vision Connector in version 2.0.0:
+#### Following enhancements have been made to the Cyble Vision Connector in version 2.0.1:
 
-- Introduced `IOC`, `Order By` and `Sort By` parameters into the `Fetch Indicators` operation.
-- Removed `Offset` parameter from `Fetch Indicators` operation.
-- Introduced `Company ID`, `Severity`, `Service` and `Status` parameters into the `Fetch Alerts` operation.
-- Removed `Offset` and `Priority` parameters from `Fetch Alerts` operation.
-- Removed `Fetch Event Detail` operation.
-- Added the new following actions and playbooks:
-   - List Advisories
-   - Get Advisory Details
-   - Fetch All Users for a Company
-   - Fetch IP Details
-   - Add Comment to Alert
-   - Fetch CVE Details
+- Updated the Fetch Indicators action to support filtering indicators by Indicator Type.
+- Updated the Get Advisory Details action to support PDF responses in addition to JSON responses.
+- Updated the List Advisories action to support filtering advisories using a valid date-time filter.

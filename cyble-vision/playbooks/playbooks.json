@@ -3,7 +3,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Cyble Vision - 2.0.0",
+      "name": "Sample - Cyble Vision - 2.0.1",
       "description": "Sample playbooks for \"Cyble Vision\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
       "visible": true,
       "image": null,
@@ -44,7 +44,7 @@
                 "params": {
                   "advisoryID": "1"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "get_advisory_details",
                 "operationTitle": "Get advisory details",
@@ -322,7 +322,7 @@
                   "order": "Ascending",
                   "sortBy": "First Seen"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_indicators",
                 "mock_result": "{\n    \"data\": {\n      \"iocs\": [\n        {\n          \"ioc\": \"\",\n          \"sources\": [],\n          \"ioc_type\": \"IPv4\",\n          \"last_seen\": 1727499602,\n          \"first_seen\": 1601164800,\n          \"risk_score\": 80,\n          \"behaviour_tags\": [],\n          \"is_whitelisted\": false,\n          \"target_regions\": [],\n          \"related_malware\": [],\n          \"target_countries\": [],\n          \"confidence_rating\": \"Medium\",\n          \"target_industries\": [],\n          \"related_threat_actors\": []\n        }\n      ],\n      \"pagination\": {\n        \"page\": 1,\n        \"limit\": 1,\n        \"total_count\": 1\n      }\n    },\n    \"success\": true\n  }",
@@ -536,7 +536,7 @@
                   "order": "Ascending",
                   "sortBy": "First Seen"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_indicators",
                 "operationTitle": "Fetch Indicators",
@@ -647,7 +647,7 @@
                 "params": {
                   "cve": "1"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_cve_details",
                 "operationTitle": "Fetch CVE Details",
@@ -765,7 +765,7 @@
                   "severity": "",
                   "companyID": "1"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_alerts",
                 "operationTitle": "Fetch Alerts",
@@ -954,7 +954,7 @@
                   "order": "Ascending",
                   "sortBy": "First Seen"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_indicators",
                 "operationTitle": "Fetch Indicators",
@@ -1244,7 +1244,7 @@
                 "name": "Cyble Vision",
                 "config": "b367839a-02a3-4ed1-9646-bd23ccc49bcf",
                 "params": [],
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_companies",
                 "operationTitle": "Fetch All Users for a Company",
@@ -1356,7 +1356,7 @@
                   "addressIP": "0.0.0.0",
                   "companyId": "1"
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "fetch_ip_details",
                 "operationTitle": "Fetch IP Details",
@@ -1475,7 +1475,7 @@
                   "customTags": "",
                   "vulnerabilities": ""
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "list_advisories",
                 "operationTitle": "List Advisories",
@@ -1587,7 +1587,7 @@
                   "alertID": "1",
                   "comment": ""
                 },
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "connector": "cyble-vision",
                 "operation": "add_comment_to_alert",
                 "operationTitle": "Add Comment to Alert",
